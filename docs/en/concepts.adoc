@@ -106,6 +106,28 @@ include::{samplesdir}/pr-status.xml[tag=place-status,indent=0]
 The car park status is valid until the next publication; the age of the data is the difference between the current time
 and `lastUpdated` of the given car park. `publicationTime` changes with every generated publication.
 
+[[zpracovani]]
+=== Processing by the consumer
+
+* *Matching:* the status is matched with the car park of the table `x-format:cz-ndic_d2-city-parking-table-v1.0`
+  by `reference/@id` and `@version`; the table and its version are given by `parkingTableReference`. If the
+  publication refers to a version the consumer does not have, it loads the current table; an unmatched status is
+  skipped (<<tabulka>>).
+* *Age:* the status is valid until the next publication; the age of the data is the difference between the
+  current time and the car park's `lastUpdated` (<<platnost>>).
+* *Fault and missing car park:* a car park with `parkingFault` has no reliable occupancy; a car park of the table
+  missing from the publication has no current status. The consumer displays neither as vacant.
+include::{kitdir}/shared/en/zpracovani.adoc[]
+
+[[validace]]
+=== Validation
+
+include::{kitdir}/shared/en/validace.adoc[]
+* `parkingTableReference` to each table whose car parks the publication contains; a reference to an existing car
+  park including the version (<<tabulka>>),
+* each car park at most once; `lastUpdated` in every status (<<stav>>),
+* `occupancy` 0–100 and `status` according to the thresholds of 80{nbsp}% and 100{nbsp}% (<<stav>>).
+
 [[polohy]]
 == Location referencing
 

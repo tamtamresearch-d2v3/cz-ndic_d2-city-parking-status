@@ -105,6 +105,27 @@ include::{samplesdir}/pr-status.xml[tag=place-status,indent=0]
 Stav parkoviště platí do další publikace; stáří údaje je rozdíl aktuálního času a `lastUpdated`
 daného parkoviště. `publicationTime` se mění s každým vygenerováním publikace.
 
+[[zpracovani]]
+=== Zpracování u odběratele
+
+* *Párování:* stav se páruje s parkovištěm tabulky `x-format:cz-ndic_d2-city-parking-table-v1.0` podle
+  `reference/@id` a `@version`; tabulku a její verzi určuje `parkingTableReference`. Odkazuje-li publikace na
+  verzi, kterou odběratel nemá, načte aktuální tabulku; nespárovaný stav přeskočí (<<tabulka>>).
+* *Stáří:* stav platí do další publikace; stáří údaje je rozdíl aktuálního času a `lastUpdated` parkoviště
+  (<<platnost>>).
+* *Porucha a chybějící parkoviště:* parkoviště s `parkingFault` nemá spolehlivou obsazenost; parkoviště tabulky,
+  které v publikaci chybí, nemá aktuální stav. Ani jedno odběratel nezobrazuje jako volné.
+include::{kitdir}/shared/cs/zpracovani.adoc[]
+
+[[validace]]
+=== Validace
+
+include::{kitdir}/shared/cs/validace.adoc[]
+* `parkingTableReference` na každou tabulku, jejíž parkoviště publikace obsahuje; odkaz na existující parkoviště
+  včetně verze (<<tabulka>>),
+* každé parkoviště nejvýše jednou; `lastUpdated` u každého stavu (<<stav>>),
+* `occupancy` 0–100 a `status` podle prahů 80{nbsp}% a 100{nbsp}% (<<stav>>).
+
 [[polohy]]
 == Popisování poloh
 
